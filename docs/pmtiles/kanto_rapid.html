@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>PMTiles with GSI Background</title>
+    <meta charset="utf-8"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.0/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.0/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        #map {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script type="text/javascript">
+        // 地図の初期化（東京を中心に設定）
+        const map = L.map("map").setView([35.684605, 139.752660], 12);
+
+        // 地理院地図 標準タイルの追加
+        L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+            attribution: '地理院タイル（標準） | <a href="https://www.gsi.go.jp/">国土地理院</a>',
+            maxZoom: 18
+        }).addTo(map);
+
+        // PMTiles レイヤーの追加
+        const p = new pmtiles.PMTiles("https://data.source.coop/wata909/historical-topomaps-jp/kanto_rapid.pmtiles");
+
+        p.getHeader().then((h) => {
+            let pmtilesLayer = pmtiles.leafletRasterLayer(p, {
+                maxzoom: h.maxZoom,
+                attribution: '出典: <a href="https://habs.rad.naro.go.jp/">農研機構 歴史的農業環境閲覧システム</a>, <a href="https://creativecommons.org/licenses/by/2.1/jp/">CC BY 2.1 JP</a>',
+            });
+            pmtilesLayer.addTo(map);
+        });
+    </script>
+</body>
+</html>
