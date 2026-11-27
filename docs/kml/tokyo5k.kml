@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <kml xmlns="http://www.opengis.net/kml/2.2">
+      <Document>
+	<name>東京５千分の１測量原図</name>
+        <description></description>
+        <Style>
+          <ListStyle id="hideChildren">
+            <listItemType>checkHideChildren</listItemType>
+          </ListStyle>
+        </Style>
+        <NetworkLink>
+          <name>8/227/155.png</name>
+          <Region>
+            <LatLonAltBox>
+              <north>35.71</north>
+              <south>35.65</south>
+              <east>139.80</east>
+              <west>139.70</west>
+            </LatLonAltBox>
+            <Lod>
+              <minLodPixels>128</minLodPixels>
+              <maxLodPixels>-1</maxLodPixels>
+            </Lod>
+          </Region>
+          <Link>
+            <href>https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/10/909/403.png.kml</href>
+            <viewRefreshMode>onRegion</viewRefreshMode>
+            <viewFormat/>
+          </Link>
+        </NetworkLink>
+          </Document>
+    </kml>
+    
