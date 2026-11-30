@@ -23,29 +23,29 @@ function init() {
     var map = new OpenLayers.Map('map',options);
     map.div.style.backgroundColor = 'rgb(255,255,255)';
 
-// 迅速測図
-var rapid = new OpenLayers.Layer.TMS(
-        "迅速測図（1880年代）",
-        "https://habs.rad.naro.go.jp/rapid16/",
-
-        {
-           "getURL": getUrlByXYZ,
-            type: "png",
-            numZoomLevels: 17,
-            isBaseLayer: true
-        }
-    );
-
-// 迅速測図XYZ
-// var rapid = new OpenLayers.Layer.XYZ(
+// 迅速測図（旧: habs.rad.naro.go.jp TMS）
+// var rapid = new OpenLayers.Layer.TMS(
 //         "迅速測図（1880年代）",
-//         "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/{z}/{x}/{y}.png",
+//         "https://habs.rad.naro.go.jp/rapid16/",
+//
 //         {
+//            "getURL": getUrlByXYZ,
 //             type: "png",
 //             numZoomLevels: 17,
 //             isBaseLayer: true
 //         }
 //     );
+
+// 迅速測図XYZ（boiledorange73@sakura）
+// OpenLayers 2 のURLテンプレートは ${z}/${x}/${y} 形式
+var rapid = new OpenLayers.Layer.XYZ(
+        "迅速測図（1880年代）",
+        "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/${z}/${x}/${y}.png",
+        {
+            numZoomLevels: 18,
+            isBaseLayer: true
+        }
+    );
 
     // 電子国土基本図xyz対応　2014.01.09 hirakawa
     var cjmap = new OpenLayers.Layer.XYZ(
@@ -192,18 +192,30 @@ var rapid = new OpenLayers.Layer.TMS(
 //    );
 
 
-    // オーバーレイ迅速測図
-    var rapid_overlay = new OpenLayers.Layer.TMS(
+    // オーバーレイ迅速測図（旧: habs.rad.naro.go.jp TMS）
+    // var rapid_overlay = new OpenLayers.Layer.TMS(
+    //     "迅速測図(透過)",
+    //     "https://habs.rad.naro.go.jp/rapid16/",
+    //     {
+    //         "getURL": getUrlByXYZ,
+    //         type: "png",
+    //         alpha: true,
+    //         isBaseLayer:false,
+    //         visibility:false
+    //    },
+    //    {buffer: 0} 
+    // );
+
+    // オーバーレイ迅速測図XYZ（boiledorange73@sakura）
+    var rapid_overlay = new OpenLayers.Layer.XYZ(
         "迅速測図(透過)",
-        "https://habs.rad.naro.go.jp/rapid16/",
+        "https://boiledorange73.sakura.ne.jp/ws/tile/Kanto_Rapid-900913/${z}/${x}/${y}.png",
         {
-            "getURL": getUrlByXYZ,
-            type: "png",
-            alpha: true,
-            isBaseLayer:false,
-            visibility:false
-       },
-       {buffer: 0} 
+            numZoomLevels: 18,
+            isBaseLayer: false,
+            visibility: false,
+            buffer: 0
+        }
     );
     
     // オーバーレイラインタイル化　2014.01.09 hirakawa
