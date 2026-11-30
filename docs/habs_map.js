@@ -131,18 +131,19 @@ var rapid = new OpenLayers.Layer.XYZ(
         }
     );
 
-    // 土地利用タイル化　2014.01.15 hirakawa
-    var landuse = new OpenLayers.Layer.TMS(
-        "土地利用図（1997年）",
-        "https://habs.rad.naro.go.jp/lu97/",
-        {
-            "getURL": getUrlByXYZ,
-            type: "png",
-            alpha: true,
-       },
-       {isBaseLayer:true,visibility:false} ,
-       {buffer: 0} 
-    );
+    // 土地利用図（1997年）: habs サーバ閉鎖に伴い代替配信がないため無効化
+    // // 土地利用タイル化　2014.01.15 hirakawa
+    // var landuse = new OpenLayers.Layer.TMS(
+    //     "土地利用図（1997年）",
+    //     "https://habs.rad.naro.go.jp/lu97/",
+    //     {
+    //         "getURL": getUrlByXYZ,
+    //         type: "png",
+    //         alpha: true,
+    //    },
+    //    {isBaseLayer:true,visibility:false} ,
+    //    {buffer: 0} 
+    // );
     
     //var landuse = new OpenLayers.Layer.WMS(
     //    "土地利用図（1997年）", "http://habs.dc.affrc.go.jp/geoserver201/gwc/service/wms",
@@ -156,18 +157,31 @@ var rapid = new OpenLayers.Layer.XYZ(
     //    {buffer: 0} 
     //);
     
-    // 東京5千分の1タイル化　2014.01.15 hirakawa
-    var tokyo5k = new OpenLayers.Layer.TMS(
+    // 東京五千分の一（旧: habs.rad.naro.go.jp TMS）
+    // // 東京5千分の1タイル化　2014.01.15 hirakawa
+    // var tokyo5k = new OpenLayers.Layer.TMS(
+    //     "東京五千分の一（1880年代）",
+    //     "https://habs.rad.naro.go.jp/tokyo5k/",
+    //     {
+    //         "getURL": getUrlByXYZ,
+    //         type: "png",
+    //         numZoomLevels: 18,
+    //         alpha: true,
+    //    },
+    //    {isBaseLayer:true,visibility:false} ,
+    //    {buffer: 0} 
+    // );
+
+    // 東京五千分の一XYZ（boiledorange73@sakura）
+    var tokyo5k = new OpenLayers.Layer.XYZ(
         "東京五千分の一（1880年代）",
-        "https://habs.rad.naro.go.jp/tokyo5k/",
+        "https://boiledorange73.sakura.ne.jp/ws/tile/Tokyo5000-900913/${z}/${x}/${y}.png",
         {
-            "getURL": getUrlByXYZ,
-            type: "png",
             numZoomLevels: 18,
-            alpha: true,
-       },
-       {isBaseLayer:true,visibility:false} ,
-       {buffer: 0} 
+            isBaseLayer: true,
+            visibility: false,
+            buffer: 0
+        }
     );
 
     //var tokyo5k = new OpenLayers.Layer.WMS(
@@ -218,26 +232,27 @@ var rapid = new OpenLayers.Layer.XYZ(
         }
     );
     
-    // オーバーレイラインタイル化　2014.01.09 hirakawa
-    var line_overlay = new OpenLayers.Layer.TMS(
-        "基盤情報",
-        "https://habs.rad.naro.go.jp/lines/",
-        {
-            "getURL": getUrlByXYZ,
-            type: "png",
-            alpha: true,
-            isBaseLayer:false,
-            visibility:true
-       },
-       {buffer: 0} 
-    );
+    // 基盤情報（線）: habs サーバ閉鎖に伴い代替配信がないため無効化（元々 addLayers 未登録）
+    // // オーバーレイラインタイル化　2014.01.09 hirakawa
+    // var line_overlay = new OpenLayers.Layer.TMS(
+    //     "基盤情報",
+    //     "https://habs.rad.naro.go.jp/lines/",
+    //     {
+    //         "getURL": getUrlByXYZ,
+    //         type: "png",
+    //         alpha: true,
+    //         isBaseLayer:false,
+    //         visibility:true
+    //    },
+    //    {buffer: 0} 
+    // );
     
     
 
     if (OpenLayers.Util.alphaHack() == false) { rapid_overlay.setOpacity(0.5); }
             
         // マップにレイヤを追加
-        map.addLayers([rapid,cjmap,cjort,cjgazo,kibantms,landuse,tokyo5k,rapid_overlay]);
+        map.addLayers([rapid,cjmap,cjort,cjgazo,kibantms,tokyo5k,rapid_overlay]);
 
         if( !map.getCenter() ) {
             var lonlat = new OpenLayers.LonLat(139.75339, 35.68428);
